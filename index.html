@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puspita Singha | CSE Graduate</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg: #050816;
+            --accent: #7c3aed;
+            --accent-soft: rgba(124, 58, 237, 0.15);
+            --card: #0b1020;
+            --text: #f9fafb;
+            --muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 24px 16px 64px;
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            align-items: center;
+            padding: 40px 0 24px;
+        }
+
+        .hero-text {
+            flex: 1 1 260px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: rgba(148, 163, 184, 0.4);
+            color: var(--muted);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--text);
+            transform: translateY(-1px);
+        }
+
+        .hero-mini {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .hero-mini span {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .hero-card {
+            flex: 0 1 260px;
+            background: linear-gradient(145deg, rgba(148, 163, 184, 0.1), rgba(15, 23, 42, 1));
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
+        }
+
+        .hero-card h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .hero-card p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Sections */
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "";
+            width: 26px;
+            height: 2px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        @media (min-width: 720px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 14px 16px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.7);
+        }
+
+        .card h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .card small {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .card p {
+            font-size: 13px;
+            margin-top: 6px;
+            color: #e5e7eb;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.18);
+            color: var(--muted);
+        }
+
+        .contact-card p {
+            font-size: 14px;
+        }
+
+        .contact-card a {
+            color: #a5b4fc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-text">
+                <div class="badge">
+                    <span class="dot"></span>
+                    Open to opportunities — CSE Graduate
+                </div>
+                <h1 class="hero-title">Hi, I’m Puspita Singha 👋</h1>
+                <p class="hero-subtitle">
+                    A Computer Science & Engineering graduate, passionate about technology,
+                    problem-solving, and people. I enjoy learning, building, and creating value
+                    through tech, research, and communication.
+                </p>
+
+                <div class="hero-buttons">
+                    <a class="btn btn-primary" href="mailto:puspitasingha128c@gmail.com">
+                        ✉️ Contact Me
+                    </a>
+                    <a class="btn btn-ghost" href="https://github.com/PuspitaSingha07" target="_blank">
+                        💻 GitHub
+                    </a>
+                    <a class="btn btn-ghost" href="https://www.linkedin.com/in/puspita128" target="_blank">
+                        🔗 LinkedIn
+                    </a>
+                </div>
+
+                <p class="hero-mini">
+                    Currently exploring <span>machine-learning-based anomaly detection</span> and
+                    growing through real-world customer experience.
+                </p>
+            </div>
+
+            <div class="hero-card">
+                <h3>CSE Graduate & Research Learner</h3>
+                <p>
+                    • B.Sc. in CSE — Imperial College of Engineering (RU Affiliated)<br />
+                    • Customer Relationship Executive @ Genzam IT (Remote, Italy)<br />
+                    • Research: ML-based Anomaly Detection (Dec 2024 – Present)
+                </p>
+            </div>
+        </section>
+
+        <!-- EDUCATION & RESEARCH -->
+        <section>
+            <h2 class="section-title">Education & Research</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>B.Sc. in Computer Science & Engineering</h3>
+                    <small>Imperial College of Engineering — Rajshahi University Affiliated (2020–2025)</small>
+                    <p>
+                        Built a strong foundation in programming, data structures, algorithms,
+                        databases, networking, and software engineering with active involvement in
+                        cultural and central clubs.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Anomaly Detection (Ongoing Research)</h3>
+                    <small>Dec 2024 – Present</small>
+                    <p>
+                        Working on a machine-learning-based anomaly detection system focused on
+                        identifying unusual patterns in network traffic. The goal is to improve
+                        security and reliability in modern connected environments.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section>
+            <h2 class="section-title">Experience</h2>
+            <div class="card">
+                <h3>Customer Relationship Executive</h3>
+                <small>Genzam IT — Full-time | Remote | Palma Campania, Italy (Oct 2024 – Present)</small>
+                <p>
+                    Handling customer inquiries, solving problems, and ensuring a smooth and positive
+                    service experience. I communicate clearly and professionally to maintain customer
+                    satisfaction and build long-term trust.
+                </p>
+            </div>
+        </section>
+
+        <!-- SKILLS & COURSES -->
+        <section>
+            <h2 class="section-title">Skills & Courses</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>Core Skills</h3>
+                    <div class="pill-row">
+                        <span class="pill">Management</span>
+                        <span class="pill">Leadership</span>
+                        <span class="pill">Creativity</span>
+                        <span class="pill">Negotiation</span>
+                        <span class="pill">Critical Thinking</span>
+                        <span class="pill">Basic Web Development</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Courses</h3>
+                    <p>
+                        • Project Management — Google (April 2024)<br />
+                        • Web Development — Programming Hero (Jan 2024)
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VOLUNTEERING -->
+        <section>
+            <h2 class="section-title">Volunteering & Activities</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>Assistant Secretary — ICE Cultural Club</h3>
+                    <small>Mar 2024 – Nov 2025</small>
+                    <p>
+                        Actively contributed to cultural activities, event planning, and team
+                        coordination, helping create a vibrant campus environment.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Assistant Secretary — ICE Central Club</h3>
+                    <small>Oct 2024 – Nov 2025</small>
+                    <p>
+                        Supported club operations, communication, and student engagement, gaining
+                        leadership and organizational experience.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section>
+            <h2 class="section-title">Contact</h2>
+            <div class="card contact-card">
+                <p>
+                    📍 Khulna, Bangladesh<br />
+                    📧 Email:
+                    <a href="mailto:puspitasingha128c@gmail.com">puspitasingha128c@gmail.com</a><br />
+                    💻 GitHub:
+                    <a href="https://github.com/PuspitaSingha07" target="_blank">
+                        github.com/PuspitaSingha07
+                    </a><br />
+                    🔗 LinkedIn:
+                    <a href="https://www.linkedin.com/in/puspita128" target="_blank">
+                        linkedin.com/in/puspita128
+                    </a>
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            © 2025 Puspita Singha · Built with love, learning, and curiosity 💜
+        </footer>
+    </div>
+</body>
+</html>
